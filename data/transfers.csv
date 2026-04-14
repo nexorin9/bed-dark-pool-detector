@@ -1,0 +1,6 @@
+patient_id,source_dept,target_dept,transfer_time,transfer_reason,status
+P009,外科一病区,内科一病区,2026-04-06 15:00:00,术后转科,completed
+P020,急诊留观区,心内科,2026-04-06 16:30:00,专科收治,pending
+P023,ICU病房,心内科,2026-04-07 09:00:00,病情稳定转出,pending
+P025,心内科,ICU病房,2026-04-06 11:00:00,病情恶化转入,completed
+P029,神经内科,内科一病区,2026-04-10 10:00:00,跨科会诊后转科,pending

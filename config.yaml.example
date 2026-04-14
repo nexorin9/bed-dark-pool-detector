@@ -1,0 +1,50 @@
+# 床位暗池检测系统配置文件示例
+# 复制此文件为 config.yaml 并修改相应配置
+
+# 数据库配置
+database:
+  # 数据库连接 URL
+  # 支持: sqlite, postgresql, mysql
+  # 示例: sqlite:///./data/beds.db
+  # 示例: postgresql://user:pass@localhost:5432/beds
+  url: "sqlite:///./data/beds.db"
+
+# API 服务配置
+api:
+  # API 服务端口
+  port: 8000
+
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  log_level: "INFO"
+
+  # 数据刷新间隔（秒）
+  refresh_interval_seconds: 30
+
+# 数据源配置
+data:
+  # 数据目录路径
+  dir: "./data"
+
+# 暗池检测配置
+dark_pool:
+  # 是否启用暗池检测
+  enabled: true
+
+  # 暗池报警阈值（床位差值）
+  # 名义可用床位 - 实际可用床位 > threshold 时触发报警
+  threshold: 3
+
+  # 感染隔离床位比例阈值
+  # 超过此比例的科室不推荐收治急诊患者
+  infection_ratio_threshold: 0.5
+
+# 科室约束配置
+departments:
+  # 排除在急诊收治外的科室列表
+  exclude_from_emergency:
+    - "感染科"
+    - "结核科"
+
+  # 专科限制关键词（急诊不可直接入住）
+  specialty_restriction_keywords:
+    - "专科限制"
